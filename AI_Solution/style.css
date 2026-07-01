@@ -1,0 +1,832 @@
+/* --- 1. FONTS & COLOR VARIABLES --- */
+html {
+    scroll-behavior: smooth;
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+:root {
+    --primary: #00d2ff;        /* Electric Blue */
+    --secondary: #3a7bd5;      /* Professional Blue */
+    --dark-bg: #0f172a;        /* Deep Navy background */
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-white: #ffffff;
+    --text-light: #cbd5e1;
+    --text-dark: #0f172a;
+}
+
+/* --- 2. GLOBAL RESET & BODY --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-white);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* --- 3. NAVIGATION (GLASSMORPHISM) --- */
+.navbar {
+    background: rgba(15, 23, 42, 0.8) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1.2rem 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: var(--primary) !important;
+    display: flex;
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--text-white) !important;
+    font-weight: 500;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--primary) !important;
+}
+
+/* --- 4. HERO SECTION --- */
+/* --- Strict Alignment & Spacing --- */
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Forces horizontal center */
+    justify-content: center;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto; /* Centers the whole block */
+}
+
+/* Ensure the Sunderland Badge is perfectly centered */
+.hero-content .badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+}
+
+/* Fix spacing between sections to prevent overlap */
+section {
+    padding: 100px 0 !important; /* Consistent gap between sections */
+    clear: both;
+}
+
+/* Make sure the "How We Innovate" title has enough room */
+.section-title {
+    margin-top: 0;
+    margin-bottom: 60px;
+    width: 100%;
+    display: block;
+}
+
+/* Tighten the Logos row */
+.trusted-logos {
+    width: 100%;
+    margin-top: 40px;
+    padding-bottom: 20px;
+}
+/* Compact Stats Section */
+.stats-section {
+    padding: 20px 0 40px !important; /* Minimal padding */
+    background: transparent;
+}
+
+.stats-section h2 {
+    font-size: 2rem !important; /* Smaller stat numbers */
+}
+
+.stats-section p {
+    font-size: 0.7rem !important; /* Smaller labels */
+    letter-spacing: 1px;
+}
+
+/* --- 5. TITLES & SECTIONS --- */
+.section-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 40px;
+    background: linear-gradient(to right, #fff, var(--primary));
+    background-clip: text; /* Fixes VS Code Warning */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+}
+
+/* --- 6. FEATURE & FEEDBACK CARDS --- */
+.feature-card {
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 35px;
+    transition: 0.4s ease;
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.feature-card h4, .feature-card h5, .feature-card h6 {
+    color: var(--text-white) !important;
+}
+
+.feature-card p {
+    color: var(--text-light) !important;
+}
+
+/* --- 7. ARTICLE CARDS (White Background Support) --- */
+.card.bg-white, .card.bg-white p, .card.bg-white h5, .card.bg-white h3 {
+    color: var(--text-dark) !important; /* Forces dark text on white cards */
+}
+
+/* --- 8. BUTTONS --- */
+.btn-primary {
+    background: linear-gradient(45deg, var(--secondary), var(--primary));
+    border: none;
+    border-radius: 50px;
+    padding: 12px 35px;
+    font-weight: 600;
+    transition: 0.4s;
+    color: white;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+    transform: scale(1.05);
+}
+
+.btn-outline-primary {
+    border-radius: 50px;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary);
+    color: var(--dark-bg);
+}
+
+/* Gallery Image Uniformity */
+.gallery-img {
+    height: 250px; /* Forces all images to the same height */
+    width: 100%;
+    object-fit: cover; /* Ensures images are not stretched */
+    border-radius: 20px 20px 0 0; /* Rounds only the top corners */
+    transition: 0.5s ease;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+
+.feature-card p-0 {
+    overflow: hidden; /* Prevents zoomed images from going outside the card */
+}
+
+/* --- 10. EVENTS LIST --- */
+.event-item {
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 4px solid var(--primary);
+    transition: 0.3s;
+    border-radius: 0 12px 12px 0;
+}
+
+.event-item:hover {
+    background: rgba(255, 255, 255, 0.07);
+    padding-left: 25px; /* Slight shift effect */
+}
+
+/* --- ELITE TECH CHATBOT UI --- */
+
+#chat-window {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 380px;
+    height: 550px;
+    background: rgba(15, 23, 42, 0.85); /* Deep frosted glass */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 28px;
+    display: none;
+    flex-direction: column;
+    z-index: 10000;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+#chat-header {
+    background: rgba(0, 210, 255, 0.05); /* Very subtle tint */
+    padding: 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Pulsing Online Status */
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 12px;
+    position: relative;
+}
+
+.status-indicator::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    border-radius: inherit;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(2.5); opacity: 0; }
+}
+
+#chat-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Scrollbar Styling */
+#chat-body::-webkit-scrollbar { width: 4px; }
+#chat-body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+
+/* Message Bubbles */
+.bot-msg, .user-msg {
+    padding: 14px 18px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    max-width: 82%;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.bot-msg {
+    background: #1e293b;
+    color: #e2e8f0;
+    align-self: flex-start;
+    border-radius: 20px 20px 20px 4px;
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+.user-msg {
+    background: linear-gradient(135deg, #0ea5e9 0%, #2dd4bf 100%);
+    color: #0f172a;
+    align-self: flex-end;
+    border-radius: 20px 20px 4px 20px;
+    font-weight: 600;
+}
+
+/* Modern Input Area */
+#chat-input-area {
+    padding: 20px;
+    background: rgba(0,0,0,0.2);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    gap: 12px;
+}
+
+#chat-input {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: white !important;
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-size: 0.9rem;
+}
+
+.send-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #0ea5e9;
+    border: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.send-btn:hover { background: #0284c7; transform: scale(1.05); }
+/* --- 12. FORMS --- */
+.form-control {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: white !important;
+    border-radius: 12px;
+    padding: 12px 15px;
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 8px rgba(0, 210, 255, 0.2);
+}
+
+/* --- 13. RESPONSIVE QUERIES --- */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.8rem; }
+    .section-title { font-size: 2.2rem; }
+    #chat-window { width: 90%; right: 5%; height: 420px; }
+}
+.bot-msg, .user-msg {
+    padding: 12px 18px;
+    border-radius: 18px;
+    max-width: 85%;      /* Ensure it doesn't take 100% width */
+    font-size: 0.9rem;
+    line-height: 1.5;    /* Better spacing between lines */
+    word-wrap: break-word; /* FIX: Wraps text to next line */
+    overflow-wrap: break-word;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.bot-msg {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+.user-msg {
+    background: var(--primary);
+    color: #0f172a;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+    font-weight: 600;
+}
+.bot-msg, .user-msg {
+    padding: 12px 18px;
+    border-radius: 18px;
+    max-width: 85%;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    display: inline-block;
+    margin-bottom: 10px;
+    
+    /* FIX: This ensures spaces are preserved and text wraps correctly */
+    white-space: pre-wrap; 
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.bot-msg {
+    background: #334155; /* Subtle dark gray for contrast */
+    color: #ffffff;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.user-msg {
+    background: #00d2ff;
+    color: #0f172a;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+    font-weight: 600;
+}
+.badge.bg-primary {
+    font-weight: 700;
+    padding: 8px 15px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+}
+
+.feature-card .bg-white.bg-opacity-5 {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+}
+
+/* Section-title padding adjustment */
+.section-title {
+    padding-top: 20px;
+}
+/* Fix for the Result Box visibility */
+.feature-card .result-box {
+    background: rgba(255, 255, 255, 0.05) !important; /* Semi-transparent dark box */
+    border: 1px solid rgba(0, 210, 255, 0.2) !important; /* Subtle blue border */
+    padding: 12px !important;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.feature-card .result-box span {
+    color: #cbd5e1 !important; /* Ensures the description text is light grey */
+}
+
+.feature-card .result-box strong {
+    color: #00d2ff !important; /* Ensures 'Result:' stays Electric Blue */
+}
+.form-label {
+    margin-bottom: 5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 0.9rem;
+}
+
+/* Ensure the form doesn't look too cramped on mobile */
+@media (max-width: 768px) {
+    .feature-card.p-5 {
+        padding: 25px !important;
+    }
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.feature-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+/* Fix for invisible/dark descriptive text */
+p.text-muted, 
+p.text-secondary, 
+section p.text-center,
+.text-light {
+    color: #cbd5e1 !important; /* A light, readable blue-gray */
+    opacity: 1 !important;
+}
+
+/* Specific fix for subtitles under Section Titles */
+.section-title + p {
+    color: #94a3b8 !important;
+    font-size: 1.1rem;
+}
+/* Fix for the Access Denied page links */
+.feature-card a {
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.text-danger {
+    color: #ff4b2b !important; /* Professional Red */
+}
+
+/* Ensure background stays dark even on error */
+body {
+    background-color: #0f172a !important;
+}
+/* --- Improved Dashboard Table Styles --- */
+
+/* Replace the white header with a professional dark glass header */
+.dashboard-table-header {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px 25px;
+    border-radius: 20px 20px 0 0;
+}
+
+/* Modernize the Table */
+.table-custom {
+    background: transparent !important;
+    color: white !important;
+    border-collapse: separate;
+    border-spacing: 0 8px; /* Adds space between rows */
+}
+
+.table-custom thead th {
+    background: transparent;
+    color: #94a3b8 !important; /* Muted slate color */
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    border: none;
+    padding: 15px 25px;
+}
+
+.table-custom tbody tr {
+    background: rgba(255, 255, 255, 0.03);
+    transition: 0.3s ease;
+}
+
+.table-custom tbody tr:hover {
+    background: rgba(0, 210, 255, 0.05); /* Subtle blue glow on hover */
+    transform: scale(1.005);
+}
+
+.table-custom td {
+    padding: 20px 25px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Fix the Blue Country Text */
+.text-country {
+    color: #00d2ff !important; /* Matches your brand blue */
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Badge Style */
+.badge-job {
+    background: rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+/* --- Dashboard Table Visibility Fix --- */
+
+/* 1. Force the container to be Dark Navy */
+.feature-card.dashboard-container {
+    background: #0f172a !important; /* Dark Navy */
+    border: 1px solid rgba(0, 210, 255, 0.2) !important;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+/* 2. Style the Table */
+.table-custom {
+    background: transparent !important;
+    border-collapse: collapse !important;
+    width: 100%;
+}
+
+/* 3. MAKE THE LINES VISIBLE (Borders) */
+.table-custom td {
+    background: #1e293b !important; /* Slightly lighter dark blue for rows */
+    color: #ffffff !important;
+    padding: 20px 15px !important;
+    /* This creates the 'Proper Lining' you want */
+    border-bottom: 2px solid #0f172a !important; 
+    border-top: none !important;
+}
+
+/* 4. Style the Header */
+.table-custom thead th {
+    background: #0f172a !important;
+    color: #00d2ff !important; /* Brand Blue */
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    padding: 15px !important;
+    border-bottom: 2px solid #00d2ff !important;
+}
+
+/* 5. Fix Text Colors for visibility */
+.text-client-name { color: #ffffff !important; font-weight: bold; }
+.text-client-email { color: #94a3b8 !important; font-size: 0.8rem; }
+.text-country-blue { color: #00d2ff !important; font-weight: 600; }
+
+.hero {
+    position: relative;
+    padding: 160px 0 100px;
+    background: radial-gradient(circle at center, rgba(0, 210, 255, 0.08), transparent 70%);
+}
+
+/* Add a floating animation to the text */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.hero-content {
+    animation: float 5s ease-in-out infinite;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 100px;
+    background: var(--primary);
+    filter: blur(120px);
+    opacity: 0.2;
+    z-index: -1;
+}
+/* Sunderland Badge Glow */
+.rounded-pill.bg-opacity-5 {
+    transition: 0.3s all ease;
+    cursor: default;
+}
+
+.rounded-pill.bg-opacity-5:hover {
+    background: rgba(0, 210, 255, 0.1) !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.1);
+}
+
+/* Quote padding fix for alignment */
+.col-md-4.text-md-end p {
+    max-width: 300px;
+    margin-left: auto; /* Keeps the block on the right */
+}
+/* --- Fix Chatbot Position (Force to Right) --- */
+#chat-toggle {
+    position: fixed !important;
+    bottom: 30px !important;
+    right: 30px !important; /* This moves it to the right */
+    left: auto !important;  /* This prevents it from staying on the left */
+    z-index: 10001;
+}
+
+#chat-window {
+    right: 30px !important;
+    left: auto !important;
+}
+
+/* --- Improved Sunderland Badge (Permanent Pro Design) --- */
+.sunderland-badge {
+    background: rgba(0, 210, 255, 0.08) !important;
+    border: 1px solid rgba(0, 210, 255, 0.4) !important;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.15); /* Static Glow */
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: 0.3s ease-in-out;
+}
+
+/* Subtle Pulsing Animation to show it's "Live" */
+@keyframes softPulse {
+    0% { border-color: rgba(0, 210, 255, 0.4); }
+    50% { border-color: rgba(0, 210, 255, 0.8); }
+    100% { border-color: rgba(0, 210, 255, 0.4); }
+}
+
+.sunderland-badge {
+    animation: softPulse 3s infinite;
+}
+
+/* Footer Link Hover Fix */
+.hover-primary:hover {
+    color: var(--primary) !important;
+    padding-left: 5px;
+    transition: 0.2s;
+}
+.btn-success {
+    background: #10b981 !important; /* Professional Emerald Green */
+    border: none !important;
+    font-weight: 600;
+}
+
+.btn-success:hover {
+    background: #059669 !important;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+}
+/* Admin Specific Styling */
+.hover-primary:hover {
+    color: var(--primary) !important;
+}
+
+.badge {
+    padding: 5px 8px;
+    border-radius: 4px;
+}
+
+/* Tighten Table padding for Admin usage */
+.table-custom td {
+    padding: 15px !important;
+    font-size: 0.85rem;
+}
+/* Custom Scrollbar for the Dashboard */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 210, 255, 0.2);
+    border-radius: 10px;
+}
+
+/* Progress bar pulse for 'Live' feel */
+.progress-bar {
+    box-shadow: 0 0 10px var(--primary);
+}
+
+/* Row Animation */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+#inquiryTable tbody tr {
+    animation: slideIn 0.3s ease-out forwards;
+}
+/* Style for the Select Dropdown */
+.custom-select {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2300d2ff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e"); /* Custom Blue Arrow */
+}
+
+.custom-select option {
+    background-color: #0f172a; /* Matches your Dark Navy background */
+    color: white;
+}
+
+.custom-select:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.2) !important;
+}
+.blog-card {
+    transition: 0.4s ease;
+    cursor: pointer;
+}
+
+.blog-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 210, 255, 0.2) !important;
+}
+
+.blog-img {
+    transition: 0.6s ease;
+    height: 220px;
+    object-fit: cover;
+}
+
+.blog-card:hover .blog-img {
+    transform: scale(1.1);
+}
+/* Author text styling */
+.text-primary.fw-bold.small i {
+    opacity: 0.8;
+}
+
+/* Ensure the line breaks look natural in the blog content */
+.text-light.fs-5 {
+    margin-top: 20px;
+    text-align: justify;
+}
+
+/* Add a subtle top border to the author area */
+.d-flex.align-items-center.mb-4 {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 15px;
+}
+/* Styling for the Danger/Delete Button */
+.btn-outline-danger {
+    border-color: #ff4b2b !important;
+    color: #ff4b2b !important;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-outline-danger:hover {
+    background: #ff4b2b !important;
+    color: white !important;
+    box-shadow: 0 0 15px rgba(255, 75, 43, 0.3);
+}
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Specific icon colors for the status page */
+.text-warning { color: #f59e0b !important; }
+.text-success { color: #10b981 !important; }
+.text-danger { color: #ef4444 !important; }
+/* Danger Modal Styling */
+.modal-content.border-danger {
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.2);
+}
+
+.btn-danger {
+    background: #ef4444 !important;
+    border: none !important;
+    transition: 0.3s;
+}
+
+.btn-danger:hover {
+    background: #dc2626 !important;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
